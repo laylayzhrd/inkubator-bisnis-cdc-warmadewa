@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkubator Bisnis | CDC Universitas Warmadewa</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= LIGHT MODE ================= */
+    :root {
+      --primary: #0D47A1;
+      --secondary: #1976D2;
+      --accent: #FBC02D;
+      --bg: #F8FAFF;
+      --card: #FFFFFF;
+      --text: #263238;
+    }
+
+    /* ================= DARK MODE ================= */
+    body.dark {
+      --primary: #4FC3F7;
+      --secondary: #64B5F6;
+      --accent: #FFD54F;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --text: #E5E7EB;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      background: var(--card);
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .mode-toggle {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 90px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    /* ================= SECTION ================= */
+    section {
+      padding: 70px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      color: var(--primary);
+      font-size: 30px;
+    }
+
+    .section-divider {
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      margin: 12px auto 0;
+      border-radius: 10px;
+    }
+
+    /* ================= CARDS ================= */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: 14px;
+      border-top: 5px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .marketplace-links a {
+      display: inline-block;
+      margin-top: 10px;
+      margin-right: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      background: var(--accent);
+      color: #0D47A1;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .info-box {
+      background: var(--card);
+      border-left: 5px solid var(--accent);
+      padding: 22px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      line-height: 1.6;
+    }
+
+    /* ================= CTA ================= */
+    .cta {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 55px 20px;
+      border-radius: 20px;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 14px 36px;
+      background: var(--accent);
+      color: #0D47A1;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #020617;
+      color: #CBD5E1;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">CDC <span>Universitas Warmadewa</span></div>
+    <nav class="nav-menu">
+      <a href="#">Home</a>
+      <a href="#layanan">Inkubator Bisnis</a>
+      <a href="#">Lowongan</a>
+      <a href="#">Berita</a>
+      <button class="mode-toggle" id="modeToggle">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Inkubator Bisnis</h1>
+  <p>Mendukung mahasiswa dan alumni Universitas Warmadewa menjadi wirausaha mandiri</p>
+</div>
+
+<!-- LAYANAN KAMI -->
+<section id="layanan">
+  <div class="section-title">
+    <h2>Layanan Kami</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Pelatihan</h3>
+      <p>Workshop dan kelas pengembangan bisnis.</p>
+    </div>
+    <div class="card">
+      <h3>Mentoring</h3>
+      <p>Pendampingan oleh dosen dan praktisi.</p>
+    </div>
+    <div class="card">
+      <h3>Fasilitas</h3>
+      <p>Ruang kerja dan fasilitas pendukung.</p>
+    </div>
+    <div class="card">
+      <h3>Pendanaan</h3>
+      <p>Akses ke investor dan mitra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ETALASE -->
+<section>
+  <div class="section-title">
+    <h2>Etalase Produk UMKM Mahasiswa</h2>
+    <div class="section-divider"></div>
+    <p>Showcase hasil binaan Inkubator Bisnis CDC Universitas Warmadewa</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="badge">Tenant Binaan</span>
+      <h3>Kopi Lokal Bali</h3>
+      <p>Produk kopi olahan mahasiswa berbasis UMKM.</p>
+      <div class="marketplace-links">
+        <a href="#">Shopee</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Startup Mahasiswa</span>
+      <h3>EcoCraft Bali</h3>
+      <p>Kerajinan ramah lingkungan hasil inkubasi.</p>
+      <div class="marketplace-links">
+        <a href="#">Tokopedia</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERAN CDC -->
+<section>
+  <div class="section-title">
+    <h2>Peran CDC Universitas Warmadewa</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="info-box">
+    CDC Universitas Warmadewa berperan sebagai fasilitator dan pembina wirausaha mahasiswa.
+    CDC tidak melakukan transaksi jual beli secara langsung.
+    Penjualan produk dilakukan melalui marketplace atau media sosial masing-masing tenant.
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2>Siap Menjadi Wirausaha?</h2>
+    <p>Daftarkan ide bisnismu dan bergabung bersama Inkubator Bisnis CDC.</p>
+    <a href="#">Daftar Sekarang</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Career Development Center Universitas Warmadewa
+</footer>
+
+<script>
+  const toggle = document.getElementById("modeToggle");
+  const body = document.body;
+
+  if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    toggle.textContent = "☀️";
+  }
+
+  toggle.onclick = () => {
+    body.classList.toggle("dark");
+    const dark = body.classList.contains("dark");
+    toggle.textContent = dark ? "☀️" : "🌙";
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  };
+</script>
+
+</body>
+</html>
